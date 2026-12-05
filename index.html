@@ -354,14 +354,22 @@ li.open .chev{transform:rotate(180deg)}.chev svg{width:18px}
 .segs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .segs i{height:8px;border-radius:4px;background:var(--soft);transition:background .3s}.segs i.on{background:var(--blue)}
 .qual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.q{perspective:1000px;min-height:190px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
-.qi{position:relative;height:100%;min-height:190px;transition:transform .6s;transform-style:preserve-3d}
+.q{perspective:1000px;min-height:250px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;border-radius:var(--r);transition:transform .25s ease}
+.q:hover,.q:focus-visible{transform:translateY(-6px) scale(1.02)}
+.q:focus-visible{outline:3px solid var(--blue2);outline-offset:4px}
+.qi{position:relative;height:100%;min-height:250px;transition:transform .6s;transform-style:preserve-3d}
 .q[aria-pressed=true] .qi{transform:rotateY(180deg)}
-.qf,.qb{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.qf,.qb{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;transition:background .25s,border-color .25s,box-shadow .25s}
 .qf{background:var(--card);border:1px solid var(--line)}
-.qb{background:var(--blue);color:#fff;transform:rotateY(180deg)}
-.qf svg{width:40px;height:40px;color:var(--blue2)}.qf h3{font-size:22px}.qf small{margin-top:auto;color:var(--muted);font-size:13px}
-.qb b{font-family:var(--h);font-size:16px;color:var(--lime)}
+.q:hover .qf{background:color-mix(in srgb,var(--lime) 22%,var(--card));border-color:var(--sage);box-shadow:0 18px 34px -22px rgba(16,24,32,.55)}
+.qb{background:var(--blue);color:#fff;transform:rotateY(180deg);box-shadow:0 18px 34px -22px rgba(16,24,32,.55)}
+.qic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--blue2);transition:background .25s,color .25s,transform .25s}
+.q:hover .qic{background:var(--blue);color:#fff;transform:rotate(-6deg)}
+.qic svg{width:26px;height:26px}
+.qf h3{font-size:21px}.qf p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.qf small{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--blue2);font-size:13px;font-weight:600}
+.qf small i{font-style:normal;transition:transform .25s}.q:hover .qf small i{transform:translateX(4px)}
+.qb b{font-family:var(--h);font-size:16px;color:var(--lime)}.qb span{font-size:15px;line-height:1.55}.qb small{margin-top:auto;font-size:13px;color:#B7CDBF}
 @media(max-width:900px){.qual{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sk{grid-template-columns:1fr}}@media(max-width:640px){.qual{grid-template-columns:1fr}}
 </style>
@@ -372,7 +380,7 @@ li.open .chev{transform:rotate(180deg)}.chev svg{width:18px}
     
     <div id="tabPanel" role="tabpanel" class="sk" data-demo="skills"></div>
     <div class="band">
-      <div class="sechead"><div><h2>Personal qualities</h2><p class="muted" style="margin:8px 0 0">Click a card to flip it.</p></div></div>
+      <div class="sechead"><div><h2>Personal qualities</h2><p class="muted" style="margin:8px 0 0">How I work. Click a card to see a real example.</p></div></div>
       <div class="qual" id="qual" data-demo="flip"></div>
     </div>
   </div>
@@ -574,12 +582,12 @@ const SK={
  'Languages':[['Mandarin',5],['Malay',4],['English (MUET Band 4.0)',4]]};
 
 const QUAL=[
- ['Consistent','M4 18l5-5 4 4 7-8M15 9h5v5','Dean’s List every semester so far, and 4.00 in STPM.'],
- ['Quick learner','M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6','I came from humanities and business, and picked up programming at university.'],
- ['Team player','M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6M3 20a6 6 0 0 1 12 0M15 14a6 6 0 0 1 6 6','Most of my projects are group work. I led the team for our animation project.'],
- ['Independent','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 6zM4 21a8 8 0 0 1 16 0','I built my Workshop 1 library system on my own.'],
- ['Good with languages','M4 5h16v11H8l-4 4z','I speak English, Malay and Mandarin.'],
- ['Careful','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6','I like to test things more than once before I trust the result.']];
+ ['Consistent','M4 18l5-5 4 4 7-8M15 9h5v5','I keep up with my work every week instead of rushing before exams, so my results stay steady.','I made the Dean’s List in all four semesters at UTeM, with a GPA between 3.91 and 3.95 each time (CGPA 3.94). Before university I got a 4.00 CGPA in STPM.'],
+ ['Quick learner','M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6','I can pick up a new subject or tool fast when a project needs it.','I studied humanities and business in school and only started programming at UTeM. Since then I have built a C++ and MySQL system and learned tools like SonarQube, Packet Tracer and Adobe Animate for different courses.'],
+ ['Team player','M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6M3 20a6 6 0 0 1 12 0M15 14a6 6 0 0 1 6 6','I work well in groups and take full responsibility for my part.','Most of my projects were done in teams of 4 to 7. I was project manager and animator for our animation, ran the SonarQube testing in the testing project, and set up SFTP in the Linux server lab.'],
+ ['Independent','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 6zM4 21a8 8 0 0 1 16 0','I can plan and finish a project on my own, from the first idea to the final test.','For Workshop 1, I built the Library Borrowing System alone: I planned the modules, designed the database, wrote the C++ code and tested every report myself.'],
+ ['Good with languages','M4 5h16v11H8l-4 4z','I speak three languages, so I can work comfortably with people from different backgrounds.','I speak Mandarin at home and use Malay and English at school and university. I got Band 4.0 in MUET. This makes it easy to work in mixed teams at UTeM.'],
+ ['Careful','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6','I check my work properly before I call it done.','In the sorting study we ran every test 10 times and used ANOVA instead of trusting one result. In my library system I tested the fines, stock and every report with sample data.']];
 
 /* ---------- covers ---------- */
 const CONTAIN=['smartscan','homestay','sorting','library','network'];
@@ -614,7 +622,7 @@ function showTab(i){$$('.tab').forEach((t,j)=>{t.setAttribute('aria-selected',i=
  requestAnimationFrame(()=>$$('#tabPanel .skr').forEach((r,k)=>{const n=list[k][1];r.querySelectorAll('.segs i').forEach((x,m)=>setTimeout(()=>x.classList.toggle('on',m<n),m*70))}))}
 $$('.tab').forEach((t,i)=>{t.onclick=()=>{showTab(i);beep(520)};t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+tabNames.length)%tabNames.length;showTab(n);$('#tab'+n).focus()}}});
 showTab(0);
-$('#qual').innerHTML=QUAL.map(q=>`<button class="q" aria-pressed="false"><div class="qi"><div class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${q[1]}"/></svg><h3>${q[0]}</h3><small>Flip for evidence ↻</small></div><div class="qb"><b>Evidence</b><span>${q[2]}</span></div></div></button>`).join('');
+$('#qual').innerHTML=QUAL.map(q=>`<button class="q" aria-pressed="false"><div class="qi"><div class="qf"><span class="qic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${q[1]}"/></svg></span><h3>${q[0]}</h3><p>${q[2]}</p><small>See an example <i>→</i></small></div><div class="qb"><b>Example</b><span>${q[3]}</span><small>Click to flip back</small></div></div></button>`).join('');
 $$('.q').forEach(q=>q.onclick=()=>{q.setAttribute('aria-pressed',q.getAttribute('aria-pressed')!=='true');beep(600)});
 
 /* ---------- work list ---------- */
