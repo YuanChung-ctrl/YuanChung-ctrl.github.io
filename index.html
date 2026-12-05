@@ -327,6 +327,9 @@ li.open .chev{transform:rotate(180deg)}.chev svg{width:18px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .st{padding:16px}.st b{display:block;font:700 15px var(--h);margin:8px 0 4px}.st span{font-size:14px;color:var(--muted)}
 .st i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font:600 14px var(--h);font-style:normal}
+.vposter{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer;background:#17242E;border:1px solid var(--line)}.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .2s,transform .4s}.vposter:hover img{opacity:.7;transform:scale(1.02)}.vposter:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#fff;color:#17242E;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .2s}.vposter:hover .play{transform:translate(-50%,-50%) scale(1.08)}.play svg{width:30px;margin-left:4px}.vlabel{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:600;font-size:14px}
+.vframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 70px}
 .pn a{padding:20px;text-decoration:none;display:block}.pn a:hover{border-color:var(--blue)}.pn small{color:var(--muted);display:block}.pn b{font-family:var(--h);font-weight:600;font-size:18px}
 .pn a:last-child{text-align:right}
@@ -503,7 +506,7 @@ const PROJ=[
   prob:'Food influencers often mix Malay and English when they talk. We wanted to see if AI models could still understand the recipe and estimate the nutrition.',
   steps:[['Plan','Split the system into a client and a server.'],['Build','Client and server talk over TCP sockets. The server sends transcripts to the AI models.'],['Test','Ran many videos through different models and prompts.'],['Compare','Checked the AI answers against the real calorie values.']],
   out:'A working client-server app with a dashboard that shows which model gave the closest answer.'},
- {id:'smartscan',title:'SmartScan Attendance',cat:['design','software'],year:'2026',course:'BITP 2223 Software Requirement and Design',role:'Team member',team:5,tech:['SRS','SDD','UML','Wireframes'],video:'https://youtu.be/3ihKS7LDTQo',imgs:[['smartscan-1','Sequence diagram for checking in'],['smartscan-2','Check-in screen wireframe'],['smartscan-3','System layers']],
+ {id:'smartscan',title:'SmartScan Attendance',cat:['design','software'],year:'2026',course:'BITP 2223 Software Requirement and Design',role:'Team member',team:5,tech:['SRS','SDD','UML','Wireframes'],video:'https://youtu.be/3ihKS7LDTQo',yt:'3ihKS7LDTQo',poster:'smartscan-2',imgs:[['smartscan-1','Sequence diagram for checking in'],['smartscan-2','Check-in screen wireframe'],['smartscan-3','System layers']],
   sum:'Requirements and design for a QR code attendance system.',
   prob:'Paper attendance wastes class time, and friends can easily sign for each other.',
   steps:[['Requirements','Wrote the SRS document.'],['Design','Wrote the SDD with UML diagrams.'],['Screens','Drew wireframes for students, lecturers and admins.'],['Video','Recorded a video to present the design.']],
@@ -513,7 +516,7 @@ const PROJ=[
   prob:'Many libraries still record loans by hand. Records get lost and late books are hard to track.',
   steps:[['Plan','Listed 5 modules: users, books, borrowing, fines and reports.'],['Database','Designed the ERD and tables.'],['Code','Wrote everything in C++ connected to MySQL.'],['Test','Tested fines, stock and reports with sample data.']],
   out:'A working system that calculates late fines automatically and creates 4 kinds of reports.'},
- {id:'heart',title:'Heart Over Appearance',cat:['design'],year:'2026',course:'BITM 1113 Multimedia System',role:'Project manager, animator',team:4,tech:['Adobe Animate','Illustrator','CapCut'],video:'https://www.youtube.com/watch?v=3kE_IIjfUEk',article:'https://medium.com/@B032410568/7d2ade512b83',imgs:[['heart-1','A scene from the animation'],['heart-3','Our storyboard'],['heart-2','The four characters']],
+ {id:'heart',title:'Heart Over Appearance',cat:['design'],year:'2026',course:'BITM 1113 Multimedia System',role:'Project manager, animator',team:4,tech:['Adobe Animate','Illustrator','CapCut'],video:'https://www.youtube.com/watch?v=3kE_IIjfUEk',yt:'3kE_IIjfUEk',poster:'heart-1',article:'https://medium.com/@B032410568/7d2ade512b83',imgs:[['heart-1','A scene from the animation'],['heart-3','Our storyboard'],['heart-2','The four characters']],
   sum:'A short 2D animation about not judging others by their looks.',
   prob:'We had to make a complete animated story with our own characters, voices and video.',
   steps:[['Story','Wrote the story together.'],['Characters','Each of us drew one character. I made the cat, Ethereal.'],['Animate','I animated the scenes in Adobe Animate.'],['Edit','Added voices and edited the video in CapCut.']],
@@ -640,6 +643,7 @@ function renderProject(id){const i=PROJ.findIndex(p=>p.id===id);const p=PROJ[i];
   <div class="dsec"><h2>Problem</h2><p>${esc(p.prob)}</p></div>
   <div class="dsec"><h2>What ${p.team>1?'we':'I'} did</h2><div class="steps">${p.steps.map((s,k)=>`<div class="card st"><i>${k+1}</i><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div>
   <div class="dsec"><h2>Result</h2><p>${esc(p.out)}</p></div>
+  ${p.yt?`<div class="dsec"><h2>Video</h2><button class="vposter" data-yt="${p.yt}" data-t="${esc(p.title)}" aria-label="Play video: ${esc(p.title)}"><img src="${p.poster}.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vlabel">Play video</span></button></div>`:''}
  </div><aside class="card meta"><dl><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Team</dt><dd>${teamTxt(p)}</dd></div><div><dt>Year</dt><dd>${esc(p.year)}</dd></div><div><dt>Course</dt><dd>${esc(p.course)}</dd></div><div><dt>Tools</dt><dd style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${p.tech.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</dd></div></dl>
  ${p.video?`<a class="btn" href="${p.video}" target="_blank" rel="noopener" style="margin-top:20px;width:100%;justify-content:center"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch on YouTube</a>`:''}${p.article?`<a class="btn ghost" href="${p.article}" target="_blank" rel="noopener" style="margin-top:10px;width:100%;justify-content:center">Read the Medium article</a>`:''}
  <a class="btn blue" href="#contact" style="margin-top:10px;width:100%;justify-content:center">Contact me</a></aside></div>
@@ -652,7 +656,7 @@ function lbShow(){const m=GAL[lbG][lbK];$('#lbImg').src=''+m[0]+'.webp';$('#lbIm
 function lbOpen(g,k){lbFocus=document.activeElement;lbG=g;lbK=k;lbShow();$('#lb').hidden=false;$('#lbX').focus();beep(500)}
 function lbClose(){$('#lb').hidden=true;lbFocus&&lbFocus.focus()}
 function lbStep(d){lbK=(lbK+d+GAL[lbG].length)%GAL[lbG].length;lbShow();beep(560)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)lbOpen(b.dataset.g,+b.dataset.k)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)lbOpen(b.dataset.g,+b.dataset.k);const v=e.target.closest('.vposter');if(v){const f=document.createElement('iframe');f.className='vframe';f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0';f.title=v.dataset.t+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.replaceWith(f)}});
 $('#lbX').onclick=lbClose;$('#lbPrev').onclick=()=>lbStep(-1);$('#lbNext').onclick=()=>lbStep(1);
 $('#lb').onclick=e=>{if(e.target.id==='lb')lbClose()};
 $('#lbImg').onclick=()=>$('#lbImg').classList.toggle('zoom');
@@ -663,6 +667,7 @@ function route(){let h=(location.hash||'#home').slice(1);let v=h,proj=null;
  if(h==='main'){return}
  if(h.startsWith('work-')){proj=renderProject(h.slice(5));v=proj?'project':'work'}
  if(!$(`.view[data-view="${v}"]`))v='home';
+ $('#lb').hidden=true;
  $$('.view').forEach(s=>s.hidden=s.dataset.view!==v);
  const nav=v==='project'?'work':v;
  $$('#links a').forEach(a=>{if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
