@@ -582,7 +582,7 @@ const QUAL=[
 const CONTAIN=['smartscan','homestay','sorting','library','network'];
 function cover(p){const im=p.imgs[0];
  if(!im)return `<div class="ph-cover" aria-hidden="true"><span>${esc(p.title.split(':')[0])}</span></div>`;
- return `<img src="img/${im[0]}.webp" alt="${esc(im[1])}" loading="lazy" class="${CONTAIN.includes(p.id)?'fit':''}">`}
+ return `<img src="${im[0]}.webp" alt="${esc(im[1])}" loading="lazy" class="${CONTAIN.includes(p.id)?'fit':''}">`}
 const teamTxt=p=>p.team>1?`Team of ${p.team}`:'Individual';
 const card=p=>`<a class="card pc" href="#work-${p.id}"><div class="cover">${cover(p)}</div><div class="pcb"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><small class="muted">${esc(p.year)} · ${esc(p.course.split(' ').slice(0,2).join(' '))}</small><span class="tag">${teamTxt(p)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p><div class="row">${p.tech.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="more">View project ${I.arrow}</span></div></a>`;
 
@@ -595,7 +595,7 @@ $('#tl').innerHTML=EDU.map((e,i)=>`<li class="${e.now?'now open':''}"><span clas
  <button class="edbtn" aria-expanded="${e.now?'true':'false'}" aria-controls="ed${i}"><span class="yr">${e.yr}${e.now?' · Current':''}</span><h3>${e.name}</h3><span class="sub">${e.sub}</span><span class="chev" aria-hidden="true">${I.chev}</span></button>
  <div class="edbody" id="ed${i}"><div class="kv">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
  ${e.gpa?`<b style="font-family:var(--h)">GPA by semester</b><div class="bars">${e.gpa.map(g=>`<div class="bar"><span>${g[0]}</span><span class="t"><i data-w="${(+g[1]/4*100).toFixed(1)}"></i></span><b>${g[1]}</b><span class="dl-mark">${g[2]?'Dean’s List':''}</span></div>`).join('')}</div>`:''}
- ${e.deans?`<b style="font-family:var(--h);display:block;margin:24px 0 10px">Dean’s List certificates</b><p class="muted small" style="margin:0 0 12px">Click to view.</p><div class="certs" data-demo="certs">${e.deans.map((d,k)=>`<button class="cert" data-g="deans" data-k="${k}"><img src="img/${d[0]}.webp" alt="Dean’s Award certificate, ${d[1]}" loading="lazy"><span>${d[1]}</span></button>`).join('')}</div>`:''}
+ ${e.deans?`<b style="font-family:var(--h);display:block;margin:24px 0 10px">Dean’s List certificates</b><p class="muted small" style="margin:0 0 12px">Click to view.</p><div class="certs" data-demo="certs">${e.deans.map((d,k)=>`<button class="cert" data-g="deans" data-k="${k}"><img src="${d[0]}.webp" alt="Dean’s Award certificate, ${d[1]}" loading="lazy"><span>${d[1]}</span></button>`).join('')}</div>`:''}
  ${e.grades?`<b style="font-family:var(--h);display:block;margin-bottom:10px">${e.gtitle}</b><div class="grades">${e.grades.map(g=>`<div class="gr ${g[1].startsWith('A')?'top':''}"><span>${g[0]}</span><b>${g[1]}</b></div>`).join('')}</div>`:''}
  ${e.note?`<p style="margin:16px 0 0">${e.note}</p>`:''}</div></div></li>`).join('');
 const fillBars=()=>$$('#tl li.open .bar i').forEach(b=>b.style.width=b.dataset.w+'%');
@@ -635,7 +635,7 @@ let seen=new Set();
 function renderProject(id){const i=PROJ.findIndex(p=>p.id===id);const p=PROJ[i];if(!p)return false;seen.add(id);
  const pv=PROJ[(i-1+PROJ.length)%PROJ.length],nx=PROJ[(i+1)%PROJ.length];GAL.proj=p.imgs;
  $('#projOut').innerHTML=`<div class="phead" style="padding-bottom:0"><span class="eyebrow">${esc(p.course)}</span><h1 id="h-proj" style="font-size:clamp(30px,4vw,46px)">${esc(p.title)}</h1><p>${esc(p.sum)}</p></div>
- ${p.imgs.length?`<div class="gal" data-demo="gallery">${p.imgs.map((m,k)=>`<button class="gi ${k?'':'big'}" data-g="proj" data-k="${k}"><img src="img/${m[0]}.webp" alt="${esc(m[1])}"><span>${esc(m[1])}</span></button>`).join('')}</div>`:`<div class="dhero">${cover(p)}</div>`}
+ ${p.imgs.length?`<div class="gal" data-demo="gallery">${p.imgs.map((m,k)=>`<button class="gi ${k?'':'big'}" data-g="proj" data-k="${k}"><img src="${m[0]}.webp" alt="${esc(m[1])}"><span>${esc(m[1])}</span></button>`).join('')}</div>`:`<div class="dhero">${cover(p)}</div>`}
  <div class="dgrid"><div>
   <div class="dsec"><h2>Problem</h2><p>${esc(p.prob)}</p></div>
   <div class="dsec"><h2>What ${p.team>1?'we':'I'} did</h2><div class="steps">${p.steps.map((s,k)=>`<div class="card st"><i>${k+1}</i><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div>
@@ -648,7 +648,7 @@ function renderProject(id){const i=PROJ.findIndex(p=>p.id===id);const p=PROJ[i];
 
 /* ---------- lightbox (manipulating: open, zoom, step through) ---------- */
 const GAL={deans:EDU[0].deans.map(d=>[d[0],'Dean’s Award certificate, '+d[1]]),proj:[]};let lbG='',lbK=0,lbFocus;
-function lbShow(){const m=GAL[lbG][lbK];$('#lbImg').src='img/'+m[0]+'.webp';$('#lbImg').alt=m[1];$('#lbCap').textContent=m[1]+'  ·  '+(lbK+1)+' of '+GAL[lbG].length;$('#lbImg').classList.remove('zoom');$('#lbPrev').hidden=$('#lbNext').hidden=GAL[lbG].length<2}
+function lbShow(){const m=GAL[lbG][lbK];$('#lbImg').src=''+m[0]+'.webp';$('#lbImg').alt=m[1];$('#lbCap').textContent=m[1]+'  ·  '+(lbK+1)+' of '+GAL[lbG].length;$('#lbImg').classList.remove('zoom');$('#lbPrev').hidden=$('#lbNext').hidden=GAL[lbG].length<2}
 function lbOpen(g,k){lbFocus=document.activeElement;lbG=g;lbK=k;lbShow();$('#lb').hidden=false;$('#lbX').focus();beep(500)}
 function lbClose(){$('#lb').hidden=true;lbFocus&&lbFocus.focus()}
 function lbStep(d){lbK=(lbK+d+GAL[lbG].length)%GAL[lbG].length;lbShow();beep(560)}
